@@ -79,9 +79,9 @@ public:
 
 template <typename T>
 class ChannelReciever {
-    Channel<T>& channel=NULL;
+    Channel<T>* channel=nullptr;
 public:
-    ChannelReciever(Channel<T>& channel_) : channel(channel_) {}
+    ChannelReciever(Channel<T>* channel_) : channel(channel_) {}
 
     virtual void onMessage(void (*func)(const T&)) {
         if(!channel || channel.is_closed()) {
@@ -96,10 +96,10 @@ public:
 
 template <typename T>
 class ChannelTransmitter {
-    Channel<T>& channel= NULL;
+    Channel<T>* channel= nullptr;
 
 public:
-    ChannelTransmitter(Channel<T>& channel_) : channel(channel_) {}
+    ChannelTransmitter(Channel<T>*channel_) : channel(channel_) {}
 
     bool send(const T& message) {
         if(!channel || channel.is_closed()) {
@@ -119,8 +119,4 @@ public:
         channel.close();
     }
 };
-
-
-
-
 
